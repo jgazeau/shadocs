@@ -33,7 +33,7 @@ describe('for: intro shortcode', () => {
     })
       .should('exist')
       .should('be.visible');
-    cy.get('.introjs-overlay').click({ force: true });
+    cy.get('.introjs-overlay').click('topLeft', { force: true });
     cy.get('.introjs-helperLayer').should('not.exist');
   });
   it('intro should exit when skipbutton clicked', () => {
