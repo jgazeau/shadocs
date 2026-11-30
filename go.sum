@@ -4,3 +4,5 @@ github.com/jgthms/bulma v0.0.0-20260301201300-741da22368cd h1:XeROAQGcqG0kJNA7jY
 github.com/jgthms/bulma v0.0.0-20260301201300-741da22368cd/go.mod h1:89FLBKXYFKfOKAoDeUT26V0pHGwzr205cMXAEqtAVOI=
 github.com/jgthms/bulma v0.0.0-20260921095601-c5cd04baf025 h1:phBiAcBQmxntNF4wrXjPhKBkc1Nyrix2YX1ywKTSAFs=
 github.com/jgthms/bulma v0.0.0-20260921095601-c5cd04baf025/go.mod h1:89FLBKXYFKfOKAoDeUT26V0pHGwzr205cMXAEqtAVOI=
+github.com/jgthms/bulma v0.0.0-20261124012922-7e6e20c230b0 h1:pSriGPoW1xfJltuaKEEQLuB4/EnXdv09416iNe8x/ps=
+github.com/jgthms/bulma v0.0.0-20261124012922-7e6e20c230b0/go.mod h1:89FLBKXYFKfOKAoDeUT26V0pHGwzr205cMXAEqtAVOI=
