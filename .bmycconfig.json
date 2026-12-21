@@ -3,7 +3,7 @@
     "js/asyncapi-web-component": {
       "local_path": "assets/js/external/asyncapi/asyncapi-web-component.min.js",
       "hold": false,
-      "current_version": "3.1.8",
+      "current_version": "3.3.5",
       "unpkg": {
         "library": "@asyncapi/web-component",
         "file_path": "lib/asyncapi-web-component.js"
@@ -12,7 +12,7 @@
     "css/styles/default": {
       "local_path": "assets/css/external/asyncapi/default.min.css",
       "hold": false,
-      "current_version": "3.3.0",
+      "current_version": "3.3.5",
       "unpkg": {
         "library": "@asyncapi/react-component",
         "file_path": "styles/default.min.css"
@@ -63,7 +63,7 @@
     "js/mermaid": {
       "local_path": "assets/js/external/mermaid/mermaid.min.js",
       "hold": false,
-      "current_version": "12.4.1",
+      "current_version": "13.0.0",
       "cdnjs": {
         "library": "mermaid",
         "file_path": "mermaid.min.js"
