@@ -24,7 +24,7 @@ jobs:
     name: Build Hugo site
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.172.3
+      HUGO_VERSION: 0.172.4
     steps:
       - name: Install Hugo CLI
         run: |
