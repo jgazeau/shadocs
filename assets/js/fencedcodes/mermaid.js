@@ -7,7 +7,7 @@ import {
 // VARS //
 // MAIN //
 let mermaidConfig = {
-  startOnLoad: true,
+  startOnLoad: false,
   securityLevel: 'loose',
   logLevel: 'fatal',
   theme: 'dark',
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 });
 // Render all mermaid graphs of the page
 async function renderMermaids() {
-  let divm = document.getElementsByClassName('mermaid');
+  let divm = document.getElementsByClassName('mermaid-source');
   for (let i = 0; i < divm.length; i++) {
     let mermaidWrapper = getFirstAncestorByClass(divm[i], 'mermaid-wrapper');
     const mermaidId = `mermaid${i}`;
@@ -49,15 +49,19 @@ async function renderMermaid(mermaidId, graphDefinition) {
   mermaidSvgExport.appendChild(mermaidSvgExportIcon);
   mermaidWrapper.appendChild(mermaidFragment);
   try {
-    const { svg } = await mermaid.render(mermaidSvgId, graphDefinition);
+    const { svg, bindFunctions } = await mermaid.render(
+      mermaidSvgId,
+      graphDefinition,
+    );
     mermaidContainer.insertAdjacentHTML('afterbegin', svg);
+    bindFunctions?.(mermaidContainer);
     let mermaidRendered = document.getElementById(mermaidSvgId);
     let svgBlob = new Blob([mermaidRendered.outerHTML], {
       type: 'image/svg+xml;charset=utf-8',
     });
     URL.revokeObjectURL(mermaidSvgExport.href);
     mermaidSvgExport.href = URL.createObjectURL(svgBlob);
-    mermaidSvgExport.download = mermaidId;
+    mermaidSvgExport.download = `${mermaidId}.svg`;
     mermaidRendered.classList.toggle('mermaid-svg', true);
     mermaidRendered.classList.toggle('is-modal', true);
     mermaidRendered.addEventListener('click', function (e) {
@@ -72,7 +76,7 @@ async function renderMermaid(mermaidId, graphDefinition) {
   } catch (error) {
     const ed = document.createElement('div');
     ed.classList.add('notification', 'is-danger');
-    ed.innerHTML = error;
+    ed.textContent = error.shortMessage || error.message || String(error);
     ed.id = `${mermaidId}-error`;
     mermaidSvgExport.classList.toggle('is-hidden', true);
     mermaidWrapper.classList.toggle('is-loading', false);
